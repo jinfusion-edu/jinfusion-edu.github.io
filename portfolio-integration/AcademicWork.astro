@@ -1,0 +1,56 @@
+---
+// src/components/AcademicWork.astro
+// Drop into your main jinfusion.dev portfolio and render it from index.astro:
+//   import AcademicWork from '../components/AcademicWork.astro';
+//   <AcademicWork />
+---
+
+<section id="academic" class="mx-auto max-w-5xl px-6 py-20">
+  <div class="mb-8 flex items-end justify-between">
+    <div>
+      <p class="font-mono text-xs uppercase tracking-[0.3em] text-zinc-500">
+        // category
+      </p>
+      <h2
+        class="mt-2 text-2xl font-bold tracking-tight text-zinc-100"
+        transition:name="academic-heading"
+      >
+        Academic / School Work
+      </h2>
+    </div>
+    <span class="hidden font-mono text-xs text-zinc-600 sm:block">edu.jinfusion.dev</span>
+  </div>
+
+  <a
+    href="https://edu.jinfusion.dev"
+    class="group relative block overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/50 p-8 transition-all duration-300 hover:-translate-y-1 hover:border-zinc-600 hover:bg-zinc-900 hover:shadow-2xl hover:shadow-black/50"
+  >
+    <!-- accent glow on hover -->
+    <div
+      class="pointer-events-none absolute -right-24 -top-24 h-48 w-48 rounded-full bg-emerald-400/0 blur-3xl transition-colors duration-500 group-hover:bg-emerald-400/10"
+      aria-hidden="true"
+    >
+    </div>
+
+    <div class="flex items-start justify-between gap-6">
+      <div>
+        <span class="font-mono text-[11px] uppercase tracking-widest text-emerald-400/80">
+          jinfusion-edu
+        </span>
+        <h3 class="mt-2 text-xl font-semibold text-zinc-100 transition-colors duration-300 group-hover:text-white">
+          Coursework &amp; Programming Notes
+        </h3>
+        <p class="mt-2 max-w-lg text-sm leading-relaxed text-zinc-400">
+          Class projects, lab write-ups, and semester experiments — hosted on the
+          jinfusion-edu GitHub Pages org and mapped to a dedicated subdomain.
+        </p>
+      </div>
+      <span
+        class="mt-1 shrink-0 font-mono text-lg text-zinc-600 transition-all duration-300 group-hover:translate-x-1 group-hover:text-zinc-200"
+        aria-hidden="true"
+      >
+        →
+      </span>
+    </div>
+  </a>
+</section>
