@@ -46,6 +46,15 @@
     }
     @keyframes shine { to { background-position: 200% center; } }
 
+    /* IT102 disclosure panel.
+       Written as plain CSS rather than Tailwind's open:/group-open: variants so
+       it does not depend on which Play-CDN version happens to load. */
+    #it102 > summary::-webkit-details-marker { display: none; } /* Safari */
+    #it102 > summary::marker { content: ''; }
+    #it102[open] { background-color: rgb(24 24 27 / 0.5); border-color: rgb(63 63 70); }
+    #it102 .chev { transition: transform 300ms ease; }
+    #it102[open] .chev { transform: rotate(180deg); }
+
     /* Faint grid texture behind the hero */
     .grid-bg {
       background-image:
@@ -69,6 +78,7 @@
       </a>
       <div class="flex items-center gap-6 text-sm" data-animate="nav">
         <a href="#work" class="text-zinc-400 hover:text-zinc-100 transition-colors duration-300">Coursework</a>
+        <a href="#it102" data-open-it102 class="hidden sm:inline text-zinc-400 hover:text-zinc-100 transition-colors duration-300">IT102</a>
         <a href="https://github.com/jinfusion88" target="_blank" rel="noopener"
            class="rounded-full border border-zinc-800 px-4 py-1.5 text-zinc-300 hover:text-zinc-950 hover:bg-zinc-100 hover:border-zinc-100 transition-all duration-300">
           GitHub ↗
@@ -132,12 +142,16 @@
           <span class="mt-4 inline-block font-mono text-xs text-zinc-600 group-hover:text-zinc-400 transition-colors duration-300">→ coming soon</span>
         </article>
 
-        <article data-reveal class="break-inside-avoid group rounded-xl border border-zinc-800/80 bg-zinc-900/50 p-6 hover:border-zinc-600 hover:bg-zinc-900 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/40 transition-all duration-300 cursor-pointer">
+        <!-- Semester Project: opens the IT102 index below -->
+        <a href="#it102" data-open-it102 data-reveal class="break-inside-avoid block group rounded-xl border border-zinc-800/80 bg-zinc-900/50 p-6 hover:border-violet-500/50 hover:bg-zinc-900 hover:-translate-y-1 hover:shadow-xl hover:shadow-violet-500/10 transition-all duration-300">
           <span class="font-mono text-[11px] uppercase tracking-widest text-violet-400/80">project</span>
-          <h3 class="mt-2.5 text-lg font-semibold text-zinc-100 group-hover:text-white transition-colors duration-300">Semester Project</h3>
-          <p class="mt-2 text-sm leading-relaxed text-zinc-400">Placeholder for the term's capstone build. Repo link, write-up, and live demo will land here once the project ships.</p>
-          <span class="mt-4 inline-block font-mono text-xs text-zinc-600 group-hover:text-zinc-400 transition-colors duration-300">→ coming soon</span>
-        </article>
+          <h3 class="mt-2.5 text-lg font-semibold text-zinc-100 group-hover:text-white transition-colors duration-300">Semester Project — IT102</h3>
+          <p class="mt-2 text-sm leading-relaxed text-zinc-400">Six builds for Introduction to Programming: a semantic resume, a theme toggle, and four JavaScript exercises. Every one is live, public, and documented.</p>
+          <span class="mt-4 inline-flex items-center gap-1.5 font-mono text-xs text-violet-400/80 group-hover:text-violet-300 transition-colors duration-300">
+            → open the 6 projects
+            <span class="transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true">↓</span>
+          </span>
+        </a>
 
         <article data-reveal class="break-inside-avoid group rounded-xl border border-zinc-800/80 bg-zinc-900/50 p-6 hover:border-zinc-600 hover:bg-zinc-900 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/40 transition-all duration-300 cursor-pointer">
           <span class="font-mono text-[11px] uppercase tracking-widest text-amber-400/80">lab</span>
@@ -160,6 +174,106 @@
         </article>
 
       </div>
+
+      <!-- ===== IT102 semester index ===== -->
+      <details id="it102" data-reveal class="mt-14 rounded-xl border border-zinc-800/80 bg-zinc-900/30 transition-colors duration-300">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl p-6 hover:bg-zinc-900/60 transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400">
+          <span>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-violet-400/80">IT102 · intro to programming</span>
+            <span class="mt-2.5 block text-lg font-semibold text-zinc-100">Semester Project — 6 builds</span>
+            <span class="mt-2 block text-sm leading-relaxed text-zinc-400">
+              Every project is live, public, and carries its own README, walkthrough, and self-audit.
+            </span>
+          </span>
+          <span class="chev shrink-0 font-mono text-xs text-zinc-500" aria-hidden="true">▼</span>
+        </summary>
+
+        <div class="border-t border-zinc-800/60 p-6 pt-7">
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+            <article class="flex flex-col rounded-lg border border-zinc-800/80 bg-zinc-950/40 p-5 hover:border-emerald-500/40 hover:bg-zinc-900/60 transition-colors duration-300">
+              <a href="https://edu.jinfusion.dev/it102-semantic-html-resume/" class="group/card block flex-1">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-emerald-400/80">01 · html + css</span>
+                <h4 class="mt-2 font-semibold text-zinc-100 group-hover/card:text-white transition-colors duration-300">Semantic HTML Resume</h4>
+                <p class="mt-1.5 text-sm leading-relaxed text-zinc-400">Landmark elements, sequential headings and WCAG 2.1 AA contrast — plus the Open Graph and SEO layer.</p>
+              </a>
+              <div class="mt-4 flex items-center gap-4 border-t border-zinc-800/60 pt-3 font-mono text-[11px]">
+                <a href="https://edu.jinfusion.dev/it102-semantic-html-resume/" class="text-emerald-400/90 hover:text-emerald-300 transition-colors duration-300">live ↗</a>
+                <a href="https://github.com/jinfusion-edu/it102-semantic-html-resume" target="_blank" rel="noopener" class="text-zinc-500 hover:text-zinc-300 transition-colors duration-300">source ↗</a>
+              </div>
+            </article>
+
+            <article class="flex flex-col rounded-lg border border-zinc-800/80 bg-zinc-950/40 p-5 hover:border-sky-500/40 hover:bg-zinc-900/60 transition-colors duration-300">
+              <a href="https://edu.jinfusion.dev/it102-two-tone-theme-toggle/" class="group/card block flex-1">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-sky-400/80">02 · dom + events</span>
+                <h4 class="mt-2 font-semibold text-zinc-100 group-hover/card:text-white transition-colors duration-300">The 2 Tone Theme Toggle</h4>
+                <p class="mt-1.5 text-sm leading-relaxed text-zinc-400">Light/dark swap driven by a single CSS class, with the colour fade handled in CSS rather than JavaScript.</p>
+              </a>
+              <div class="mt-4 flex items-center gap-4 border-t border-zinc-800/60 pt-3 font-mono text-[11px]">
+                <a href="https://edu.jinfusion.dev/it102-two-tone-theme-toggle/" class="text-sky-400/90 hover:text-sky-300 transition-colors duration-300">live ↗</a>
+                <a href="https://github.com/jinfusion-edu/it102-two-tone-theme-toggle" target="_blank" rel="noopener" class="text-zinc-500 hover:text-zinc-300 transition-colors duration-300">source ↗</a>
+              </div>
+            </article>
+
+            <article class="flex flex-col rounded-lg border border-zinc-800/80 bg-zinc-950/40 p-5 hover:border-violet-500/40 hover:bg-zinc-900/60 transition-colors duration-300">
+              <a href="https://edu.jinfusion.dev/it102-ai-interaction-builder/" class="group/card block flex-1">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-violet-400/80">03 · functions</span>
+                <h4 class="mt-2 font-semibold text-zinc-100 group-hover/card:text-white transition-colors duration-300">AI-Powered Interaction Builder</h4>
+                <p class="mt-1.5 text-sm leading-relaxed text-zinc-400">A greeting function wired to live inputs, defaulting sensibly when the user leaves a field empty.</p>
+              </a>
+              <div class="mt-4 flex items-center gap-4 border-t border-zinc-800/60 pt-3 font-mono text-[11px]">
+                <a href="https://edu.jinfusion.dev/it102-ai-interaction-builder/" class="text-violet-400/90 hover:text-violet-300 transition-colors duration-300">live ↗</a>
+                <a href="https://github.com/jinfusion-edu/it102-ai-interaction-builder" target="_blank" rel="noopener" class="text-zinc-500 hover:text-zinc-300 transition-colors duration-300">source ↗</a>
+              </div>
+            </article>
+
+            <article class="flex flex-col rounded-lg border border-zinc-800/80 bg-zinc-950/40 p-5 hover:border-amber-500/40 hover:bg-zinc-900/60 transition-colors duration-300">
+              <a href="https://edu.jinfusion.dev/it102-verified-tip-calculator/" class="group/card block flex-1">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-amber-400/80">04 · data types</span>
+                <h4 class="mt-2 font-semibold text-zinc-100 group-hover/card:text-white transition-colors duration-300">The Verified Tip Calculator</h4>
+                <p class="mt-1.5 text-sm leading-relaxed text-zinc-400">String-to-number conversion done properly, so the arithmetic adds instead of concatenating.</p>
+              </a>
+              <div class="mt-4 flex items-center gap-4 border-t border-zinc-800/60 pt-3 font-mono text-[11px]">
+                <a href="https://edu.jinfusion.dev/it102-verified-tip-calculator/" class="text-amber-400/90 hover:text-amber-300 transition-colors duration-300">live ↗</a>
+                <a href="https://github.com/jinfusion-edu/it102-verified-tip-calculator" target="_blank" rel="noopener" class="text-zinc-500 hover:text-zinc-300 transition-colors duration-300">source ↗</a>
+              </div>
+            </article>
+
+            <article class="flex flex-col rounded-lg border border-zinc-800/80 bg-zinc-950/40 p-5 hover:border-rose-500/40 hover:bg-zinc-900/60 transition-colors duration-300">
+              <a href="https://edu.jinfusion.dev/it102-password-strength-validator/" class="group/card block flex-1">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-rose-400/80">05 · conditionals</span>
+                <h4 class="mt-2 font-semibold text-zinc-100 group-hover/card:text-white transition-colors duration-300">Password Strength Validator</h4>
+                <p class="mt-1.5 text-sm leading-relaxed text-zinc-400">Real-time rule checking with plain loops and comparisons — no regular expressions anywhere.</p>
+              </a>
+              <div class="mt-4 flex items-center gap-4 border-t border-zinc-800/60 pt-3 font-mono text-[11px]">
+                <a href="https://edu.jinfusion.dev/it102-password-strength-validator/" class="text-rose-400/90 hover:text-rose-300 transition-colors duration-300">live ↗</a>
+                <a href="https://github.com/jinfusion-edu/it102-password-strength-validator" target="_blank" rel="noopener" class="text-zinc-500 hover:text-zinc-300 transition-colors duration-300">source ↗</a>
+              </div>
+            </article>
+
+            <article class="flex flex-col rounded-lg border border-zinc-800/80 bg-zinc-950/40 p-5 hover:border-teal-500/40 hover:bg-zinc-900/60 transition-colors duration-300">
+              <a href="https://edu.jinfusion.dev/it102-event-registration-form/" class="group/card block flex-1">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-teal-400/80">06 · validation</span>
+                <h4 class="mt-2 font-semibold text-zinc-100 group-hover/card:text-white transition-colors duration-300">Event Registration Form</h4>
+                <p class="mt-1.5 text-sm leading-relaxed text-zinc-400">Defensive programming: blank names, negative counts and fractional tickets all refused before any maths runs.</p>
+              </a>
+              <div class="mt-4 flex items-center gap-4 border-t border-zinc-800/60 pt-3 font-mono text-[11px]">
+                <a href="https://edu.jinfusion.dev/it102-event-registration-form/" class="text-teal-400/90 hover:text-teal-300 transition-colors duration-300">live ↗</a>
+                <a href="https://github.com/jinfusion-edu/it102-event-registration-form" target="_blank" rel="noopener" class="text-zinc-500 hover:text-zinc-300 transition-colors duration-300">source ↗</a>
+              </div>
+            </article>
+
+          </div>
+
+          <p class="mt-6 font-mono text-[11px] leading-relaxed text-zinc-600">
+            // six sites, seven assignments — "Deploy Your Semantic Resume to the Wild" ships from the
+            <a href="https://github.com/jinfusion-edu/it102-semantic-html-resume" target="_blank" rel="noopener" class="text-zinc-400 hover:text-zinc-200 transition-colors duration-300">resume repo</a>,
+            which is also mirrored on
+            <a href="https://resumejinfusion.netlify.app/" target="_blank" rel="noopener" class="text-zinc-400 hover:text-zinc-200 transition-colors duration-300">Netlify</a>.
+          </p>
+        </div>
+      </details>
+
     </div>
   </main>
 
@@ -226,6 +340,27 @@
 
       document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
     }
+  </script>
+
+  <!-- ===== IT102 section: open on link click or direct #it102 visit ===== -->
+  <script>
+    (function () {
+      const panel = document.getElementById('it102');
+      if (!panel) return;
+
+      // Deep link: landing on /#it102 should arrive with the panel already open.
+      if (window.location.hash === '#it102') panel.open = true;
+
+      // The Semester Project card and the nav link both point at #it102. The
+      // browser will scroll there on its own; this just makes sure the panel is
+      // expanded when it does. Without JS the <summary> still toggles normally,
+      // so the links degrade to a plain in-page jump.
+      document.querySelectorAll('[data-open-it102]').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          panel.open = true;
+        });
+      });
+    })();
   </script>
 </body>
 </html>
